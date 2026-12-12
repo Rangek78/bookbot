@@ -1,7 +1,7 @@
 def count_words(text):
     return len(text.split())
 
-def count_chars(text):
+def count_chars(text) -> dict[str, int]:
     text = text.lower()
     char_dict = {}
     for char in text:
@@ -11,13 +11,13 @@ def count_chars(text):
             char_dict[char] = 1
     return char_dict
 
-def sort_on(items):
+def chars_dict_to_sorted_list(char_dict: dict[str, int]) -> list[tuple[str, int]]:
+    unsorted_list = []
+    for key in char_dict:
+        unsorted_list.append({"char": key, "num": char_dict[key]});
+    sorted_list = sorted(unsorted_list, reverse=True, key=sort_on);
+    return sorted_list
+
+def sort_on(items: tuple[str, int]) -> int:
     return items["num"]
 
-def sort_dict(unsorted_dict):
-    dict_list = []
-    for key in unsorted_dict:
-        if key.isalpha():
-            dict_list.append({"char": key, "num": unsorted_dict[key]})
-    dict_list.sort(reverse=True, key=sort_on)
-    return dict_list
